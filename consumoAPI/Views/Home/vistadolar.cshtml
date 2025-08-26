@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "vistadolar";
+}
+
+<h1>Resultado</h1>
+<p>Indicador: @ViewBag.Tipo</p>
+<p>Valor: @ViewBag.Valor</p>
+<p>Fecha: @ViewBag.Fecha</p>
+
+<form method="get" action="/Home/guardar">
+    <input type="hidden" name="tipo" value="@ViewBag.Tipo" />
+    <input type="hidden" name="fecha" value="@ViewBag.Fecha" />
+    <input type="hidden" name="valor" value="@ViewBag.Valor" />
+    <input type="submit" value="Guardar en Base de Datos" />
+</form>
+
+

@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    var indicadores = ViewBag.listadivisas as List<string>;
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+<form method="get" action="/Home/ObtenerDolar">
+
+    <input type="submit" value="ir a consultar el dolar" />
+    <select name="tipo">
+        @if (indicadores != null)
+        {
+            @foreach (var item in indicadores)
+            {
+                <option value="@item">@item</option>
+            }
+        }
+        else
+        {
+            <option value="">No hay divisas disponibles</option>
+        }
+    </select>
+    <input type="date" name="fecha" />
+</form>
